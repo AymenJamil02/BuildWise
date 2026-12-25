@@ -1,9 +1,3 @@
-/* BUILDWISE LERNBIBLIOTHEK
- * 1. Datenmodell (Praktikum 8): Instanzen, Date, Dauer in ms, Sortierung.
- * 2. DOM (Praktikum 9): statische Detailseiten ohne HTML-Strings aufbauen.
- * 3. Navigation: alle Ansichten liegen in derselben HTML-Datei (Hash-Adressen).
- * CSS steht ausschließlich in style.css; hier stehen Daten und Bedienung.
- */
 (() => {
   'use strict';
 
@@ -259,7 +253,6 @@
   });
   window.BUILDWISE_LESSONS = { Podcast, Episode, EpisodeAudio, catalog: LEARN_CATALOG };
 
-  // Die geforderte Kontrollausgabe zeigt gleichzeitig die sortierten Episoden.
   for (const podcast of LEARN_CATALOG) {
     console.log(`${podcast.titel}:`);
     for (const episode of podcast.episoden) console.log(`    ${episode.titel} (${episode.getDauerInStundenUndMinuten()})`);
@@ -268,8 +261,6 @@
   console.log(`Die Viewport-Breite beträgt: ${getViewportWidth()} Pixel.`);
   if (getViewportWidth() < screen.width * 0.3) {
     console.warn('Das Browserfenster ist schmaler als 30 % deines Bildschirms.');
-    // Praktikum 7 erlaubt, die störende Meldung später auszukommentieren:
-    // alert('Vergrößere dein Browserfenster für mehr Platz.');
   }
 
   // Kleine DOM-Helfer halten die Darstellung lesbar. Nutzerdaten werden Textknoten.
@@ -563,7 +554,7 @@
     update();
   }
 
-  // 4. NAVIGATION: #/ ist die Übersicht; Details bekommen ihre Array-Indizes.
+  // #/ ist die Übersicht; Details bekommen ihre Array-Indizes.
   function routeURL(href){
     const values=new URLSearchParams((href.split('?')[1]||'').split('#')[0]);
     if(href.startsWith('podcast.html'))return `#/podcast/${values.get('pc')||0}`;
@@ -573,7 +564,7 @@
     return href;
   }
 
-  // 5. BEDIENUNG: Diese Handler werden an die frisch angezeigte Übersicht gebunden.
+  // Diese Handler werden an die frisch angezeigte Übersicht gebunden.
   function bindHomeControls(){
     const collection=document.getElementById('podcastCollection');
     const toggle=document.getElementById('podcastViewToggle');
@@ -592,7 +583,6 @@
       });
       document.getElementById('podcastEmpty').hidden=count>0;
     });
-    // Finden und das Neuanlageformular behalten ihre echten FH-Testaktionen.
   }
 
   const main=document.getElementById('main-content');
